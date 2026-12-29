@@ -43,7 +43,7 @@ command -v dpkg-deb >/dev/null || { echo "dpkg-deb is required" >&2; exit 2; }
 echo "== locating libssl3t64 in the $suite package index =="
 index="http://archive.ubuntu.com/ubuntu/dists/$suite/main/binary-amd64/Packages.gz"
 filename="$(curl -fsSL --max-time 240 "$index" | zcat \
-            | awk '/^Package: libssl3t64$/{f=1} f&&/^Filename: /{print $2; exit}')"
+            | awk '/^Package: libssl3t64$/{f=1} f&&/^Filename: /&&!d{print $2; d=1}')"
 [[ -n "$filename" ]] || { echo "could not find libssl3t64 in $suite" >&2; exit 1; }
 echo "   $filename"
 

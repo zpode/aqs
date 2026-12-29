@@ -64,6 +64,8 @@ jobs:
     runs-on: windows-latest
     env:
       DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      # The hosted Windows image exposes ML-KEM and ML-DSA through CNG: the first run passed all 74 groups.
+      AQS_MIN_GROUPS: "74"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -75,7 +77,5 @@ jobs:
         run: dotnet restore tests/System.Aqs.Cipher.Tests --locked-mode
       - name: Build
         run: dotnet build tests/System.Aqs.Cipher.Tests -c Release --no-restore
-      # No AQS_MIN_GROUPS here yet: whether the hosted Windows image exposes ML-KEM/ML-DSA through CNG is
-      # not confirmed. Read the group count from the first run, then set AQS_MIN_GROUPS (see docs/PUBLISHING.md).
       - name: Test
         run: dotnet run --project tests/System.Aqs.Cipher.Tests -c Release --no-build
