@@ -1,0 +1,4 @@
+- [ ] Commits are signed off (`git commit -s`, see CONTRIBUTING.md)
+- [ ] The test suite passes, and new behavior has a test
+- [ ] Changes to a published profile's wire format come as a new profile version, not an edit (see TRADEMARKS.md)
+- [ ] Vector files regenerate unchanged, or the change says why they changed

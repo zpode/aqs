@@ -1,0 +1,12 @@
+# Weekly update proposals for the pinned NuGet dependency and the pinned GitHub Actions.
+# Each one arrives as a pull request and runs CI; nothing updates on its own.
+version: 2
+updates:
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

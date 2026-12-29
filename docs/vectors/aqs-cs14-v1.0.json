@@ -1,0 +1,52 @@
+{
+  "profile": "AQS-CS-14",
+  "spec": "AQS-SPEC-CS14-001 v1.0",
+  "note": "SPKI, encapsulation-key, ciphertext, PSK and shared-secret inputs are fixed synthetic bytes, not real key material.",
+  "inputs": {
+    "epoch": 14,
+    "issued_at": 1798000000,
+    "expires_at": 1798000120,
+    "challenge": "606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f",
+    "ss_kem": "404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f",
+    "ss_ecdh": "808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9f",
+    "psk_identity_utf8": "psk-1",
+    "psk": "a0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebf",
+    "ek_pattern": "(i*29+3)&0xff x1568",
+    "ct_pattern": "(i*31+11)&0xff x1568",
+    "exporter": {
+      "label": "EXPORTER-test",
+      "context_utf8": "ctx",
+      "length": 32
+    },
+    "frame": "PSK mode, client-to-server, phase 0, seq 0, type 0, key_id kid-1, user AAD 'aad'",
+    "update": "phase 1 with the CS-13 test ek/ct patterns and ss = c0..df"
+  },
+  "outputs": {
+    "server_share_sha512": "35ae8474ea1c587a16e3854e44821aaed5648ac1e10b50cb549ae849c94d7fae40834fcae3cd5262c5dce414856f26295f4c0035162eeb8d9091a96424f64a9e",
+    "nopsk_offer_sha512": "e5e9ca61877082fe905a73a3bda24c54497b9792a1eb5e9275af2c8855aabe974d29081e51657a96196ae1dcc1b01b1b6abfaf4abd5b8d2b52fb6bf431955fcb",
+    "nopsk_transcript": "370e053540353cd40f9717db8c9c43acb5f3a78caabc6cad71d460360a370cba91636fb0c09ca1660c69bb94723ff1c5e7e74e25ba726e10e6177858a363fa64",
+    "nopsk_client_to_server": "0f9a5a92f0d6236b215c4d80aff104ccc7ff37b9f79e130055d892fb01f56b8d",
+    "nopsk_server_to_client": "dd523a8957b153d9275bcdc634008d4204d7b7567f26b058706cf4eeeed60075",
+    "nopsk_client_confirm": "ac1c73da006176b117447f5ced3a09ff8490ebc18ae81483c0f30c22f0510a24",
+    "nopsk_server_confirm": "048ef90ef66711312c859d4ff81819006bf83e42e97db8f1e0cabbcce97ad717",
+    "nopsk_root": "30d2e9da52b41fadba7cca9bf1f86319ba208323fcc0c2043dd18b5aaa87edb05d3490d8e48bb0340f9a571afe9774a3fc3915cd00d2cb5bc8b577041adafde8",
+    "nopsk_exporter": "f658b61d96254981871a19b23e7d9c29d2fba655283901930a0f2760fea7e816166d3218b5e0625ec18ef703172de5e47c48031251197f995e93c6df8b139fc4",
+    "nopsk_client_confirmation": "ed3b0d7d3cbd0c5f90a5c072bd022710cd64c0474fc866cd718078159a95a084",
+    "nopsk_server_confirmation": "6713df58fe8aee89685ef9957c8f4e5299ef2b71ef1317433e3e78e480fdf69d",
+    "nopsk_export_test_32": "5c3c5b15fefea53b9ccc6522bfdb0a53f793da91b2471824fef565f9b612e561",
+    "psk_offer_sha512": "d8ee30e4ec73689b5e0b28d401d56dc7df4dc7bc748cea804360a35cf37790afafbecc4ceed78eab5536de3de4538a7a8f563add98da33ac511d7bcc2a4622a2",
+    "psk_transcript": "bea9f0caa3d67adac61698a062b03fc79a0760989142a13fa2345568d63eed393c769ef22211b5c3351f371fee243b49c91b26a0804f07f200deae6f52146288",
+    "psk_client_to_server": "1ac06e8f47afe143d55910b225ee694d01848f91204068eccf3cef517dc49bb9",
+    "psk_server_to_client": "6ed76ad6afbb13d674bbea2c19afa212b9d29049d62cc6d530a2898451dd7d2a",
+    "psk_client_confirm": "7d893804853905a0c4b7b3f05b4ee3150351b23facbf86d272e90e7475217ce5",
+    "psk_server_confirm": "54fdc3483b93120b13e81111a7a710aeabb2ac422353478c9e34f2084476b8ea",
+    "psk_root": "774adee87ecf493e56fcaf39886c87bcdca5000aa3f4136e8da4b3688674693590d2fa1c961570d02236a3073e921c4ef5697fba45fa8df7220ee1aed7488a48",
+    "psk_exporter": "5344be3d407d3b06ea7dbc7e87dc2593bd342c0e12aca5d72e6c9298665af06b80e0127be3039a0e7cec814181ad89b83a91b0184d5122de8aa34907d6a3b45f",
+    "psk_client_confirmation": "588e000a0d0273847ae798c64003a3403b568b42a56a35e2ec852115232f27ff",
+    "psk_server_confirmation": "20f0b20cfe43590514a74ed250a186fb1ba957145c1f65540cdeaff034985fb5",
+    "psk_export_test_32": "81e818bc3e45f0c457069a92eac9b1461688fe18d954215e2b6f7667c2b3709e",
+    "psk_frame_phase0_seq0": "41514636000000000000000000000000004151534301000e000000000000000e00056b69642d31606162636465666768696a6bbea9f0caa3d67adac61698a062b03fc79a0760989142a13fa2345568d63eed393c769ef22211b5c3351f371fee243b49c91b26a0804f07f200deae6f521462885fbaa0ed25427e7f93f3be915acdd238555475611caa85a5792d65c62004b212aa9fd2974a00b277a0112b44852f555150c8e54a88a4be64d8eef9e5",
+    "psk_phase1_root": "d92f878a0cefa42596bb073498fa8cc5aefa64c0931f45c866d78fc4fb20ca40413aaec5ca8034112368b41bd7c3ae02120a8911f20c4cee4ac15a45deca635d",
+    "psk_phase1_client_to_server": "fd5320c6ca965877276348a817bcaa4b3d0d559eda4478c227e55ece4cdbc1a4"
+  }
+}

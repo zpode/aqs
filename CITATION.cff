@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use, study, review or build on this work, please cite it as below."
+type: software
+title: "Advanced Quantum-Safe Cryptography (AQS)"
+abstract: >-
+  A research family of hybrid post-quantum handshake and record protocols for
+  .NET 10 that composes standardized primitives (ML-KEM-1024, ML-DSA-87,
+  SLH-DSA, HQC-256, X448, SHA3-512/KMAC256, AES-256-GCM-SIV) so that session
+  keys depend on several unrelated hardness assumptions. Profile AQS-CS-22 adds
+  authentication across lattices and codes via static ML-KEM-1024 and HQC-256
+  keys alongside ML-DSA-87. Research software; not production-ready; not yet
+  independently reviewed.
+authors:
+  - given-names: Edzel
+    family-names: Buhisan
+    alias: edbuhisan
+license: Apache-2.0
+repository-code: "https://github.com/zpode/aqs"
+url: "https://github.com/zpode/aqs"
+version: 0.1.0
+date-released: 2026-12-29
+keywords:
+  - post-quantum cryptography
+  - hybrid key exchange
+  - ML-KEM
+  - ML-DSA
+  - HQC
+  - authenticated key exchange
+  - assumption diversity

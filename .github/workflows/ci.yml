@@ -1,0 +1,81 @@
+# Build, test and check the published evidence on every push and pull request.
+# Actions are pinned to full commit hashes (tag in the comment) so a moved tag cannot change what runs;
+# Dependabot proposes updates. The token is read-only.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    name: Manifest and reference vectors
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Verify the analysis manifest
+        run: python -I tools/aqs_submission_manifest.py --verify docs/analysis/aqs-analysis-manifest-v1.0.json
+      - name: Regenerate every vector file and compare
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/vectors"; mkdir -p "$out"
+          python -I tools/aqs_cs11_reference.py --out "$out/aqs-cs11-v1.1.json"
+          for n in 12 13 14 15 16 17 18 19 20 21 22; do
+            python -I tools/aqs_cs11_reference.py --cs$n --out "$out/aqs-cs$n-v1.0.json"
+          done
+          diff -r "$out" docs/vectors
+
+  linux:
+    name: Test suite (Linux, OpenSSL 3.5)
+    runs-on: ubuntu-24.04
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+      # Every group must run: a missing ML-KEM/ML-DSA provider would otherwise skip groups silently.
+      AQS_MIN_GROUPS: "74"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+      - name: Install OpenSSL 3.5 libraries (user-local)
+        run: bash tools/Setup-LinuxOpenSsl35.sh
+      - name: Restore (locked)
+        run: dotnet restore tests/System.Aqs.Cipher.Tests --locked-mode
+      - name: Build
+        run: dotnet build tests/System.Aqs.Cipher.Tests -c Release --no-restore
+      - name: Test
+        run: |
+          export LD_LIBRARY_PATH="$HOME/opt/openssl35/lib"
+          dotnet run --project tests/System.Aqs.Cipher.Tests -c Release --no-build
+
+  windows:
+    name: Test suite (Windows)
+    runs-on: windows-latest
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+      - name: Restore (locked)
+        run: dotnet restore tests/System.Aqs.Cipher.Tests --locked-mode
+      - name: Build
+        run: dotnet build tests/System.Aqs.Cipher.Tests -c Release --no-restore
+      # No AQS_MIN_GROUPS here yet: whether the hosted Windows image exposes ML-KEM/ML-DSA through CNG is
+      # not confirmed. Read the group count from the first run, then set AQS_MIN_GROUPS (see docs/PUBLISHING.md).
+      - name: Test
+        run: dotnet run --project tests/System.Aqs.Cipher.Tests -c Release --no-build

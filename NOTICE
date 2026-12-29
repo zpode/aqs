@@ -1,0 +1,11 @@
+Advanced Quantum-Safe Cryptography (AQS)
+Copyright 2026 Edzel Buhisan
+
+This product includes the AQS protocol designs (profiles AQS-CS-2 to AQS-CS-22),
+their specifications, test vectors, independent Python reference implementation
+and .NET implementation, originally authored by Edzel Buhisan.
+
+This product depends on, but does not include:
+  - BouncyCastle.Cryptography 2.7.0 (Bouncy Castle licence, MIT-style), used for
+    HQC-256 and X448;
+  - the .NET runtime and base class library (MIT licence).

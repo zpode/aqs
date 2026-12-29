@@ -1,0 +1,8 @@
+# Every text file is LF in the repository and in every checkout, on every OS. The analysis manifest
+# (docs/analysis/) pins file hashes, so a CRLF checkout would make it fail to verify.
+* text=auto eol=lf
+*.sh text eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.dll binary

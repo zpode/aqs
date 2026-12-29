@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!--
+      AQSLEGACY marks the CS-11..CS-15 client entry points as legacy for NEW sessions. This project is the one
+      place that must still call them: their reference vectors, downgrade-rejection tests and cross-profile
+      checks are the evidence that the current profiles are sound. AQS-CS-17's own test, for instance, builds a
+      real CS-16 offer to prove a CS-17 server rejects it. Suppressing here, with this note, is deliberate;
+      consumer projects get the warning (and, with TreatWarningsAsErrors, a build failure).
+    -->
+    <NoWarn>$(NoWarn);AQSLEGACY</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\System.Aqs.Cipher\System.Aqs.Cipher.csproj" />
+  </ItemGroup>
+</Project>
