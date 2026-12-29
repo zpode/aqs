@@ -32,6 +32,7 @@ Fixed issues are recorded in the research plan and the technical guide with the 
 - the protocol designs (`docs/AQS-CS-*-Specification.md`);
 - the C# implementation (`src/`);
 - the Python reference and the test vectors (`tools/`, `docs/vectors/`);
+- the AQS tester app (`aqs-tester/`): key handling, value formats, token verification and cloud key use;
 - any claim in the documentation that overstates what the code provides. A documentation over-claim is treated as a vulnerability.
 
 **Report upstream, and tell us:** flaws in BouncyCastle, .NET or OpenSSL. AQS depends on them and will pin, patch or route around a fixed version.
@@ -43,7 +44,8 @@ Fixed issues are recorded in the research plan and the technical guide with the 
 - CS-17 to CS-21 run the CS-16 HMAC record layer rather than the KMAC256 layer their specifications describe;
 - in CS-22's resumed mode, authentication rests on the secrecy of the continuity chain;
 - HQC decapsulation has not been assessed for constant-time behavior;
-- no production replay store.
+- no production replay store;
+- the weaknesses listed under *Known weaknesses* in [aqs-tester/README.md](aqs-tester/README.md).
 
 See the technical guide, sections 35 and 36.
 

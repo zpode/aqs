@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <!-- Trimming stays off: AqsCrypto reaches library constructors by reflection. -->
+    <PublishTrimmed>false</PublishTrimmed>
+  </PropertyGroup>
+  <!-- Optional strong name: applied only where the private key exists. It is never committed, and it is
+       not Authenticode code signing. -->
+  <PropertyGroup Condition="Exists('$(MSBuildProjectDirectory)\AqsConsole.snk')">
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>AqsConsole.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\System.Aqs.Cipher\System.Aqs.Cipher.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="AWSSDK.KeyManagementService" Version="4.1.101" />
+    <PackageReference Include="AWSSDK.SSO" Version="4.1.100.1" />
+    <PackageReference Include="AWSSDK.SSOOIDC" Version="4.1.100.1" />
+    <PackageReference Include="Azure.Identity" Version="1.21.0" />
+    <PackageReference Include="Azure.Security.KeyVault.Keys" Version="4.11.0" />
+    <PackageReference Include="Google.Cloud.Kms.V1" Version="3.28.0" />
+  </ItemGroup>
+</Project>

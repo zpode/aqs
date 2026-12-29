@@ -1,9 +1,9 @@
 {
   "manifest": "AQS independent-analysis submission",
   "version": "1.0",
-  "submission_digest": "ea13584abe45a8a890445b85e61971aaa8db882cea57bccac1b04d397d04a650",
+  "submission_digest": "63960c902c09e30a60fd4f373477f5f2c34313e363c498dc4cea1dce306c5080",
   "file_count": 50,
-  "total_bytes": 1669681,
+  "total_bytes": 1669884,
   "note": "SHA-256 over each artefact submitted for independent analysis. submission_digest is SHA-256 over every path and digest in sorted path order, so one value identifies the set. This manifest attests only to which bytes were submitted. It is not a review, a proof, a certification, or evidence that any analysis has been performed.",
   "groups": {
     "specifications": {
@@ -226,8 +226,8 @@
           "bytes": 6517
         },
         "SECURITY.md": {
-          "sha256": "f9770a4cc336c9b2e3ef75eb5ecce5c26cc89246d050fda216fa38f6331dc344",
-          "bytes": 4259
+          "sha256": "2db4b6eb6da21949dd9bda59311931f5374fd95dec15f087357007eae605b25e",
+          "bytes": 4462
         }
       }
     }
