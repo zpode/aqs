@@ -61,7 +61,8 @@ public sealed class AqsEncryptor
         Aes aes = Aes.Create();
         try
         {
-            aes.Mode = CipherMode.ECB;
+            // No Mode is set: this object is only the AES block function of GCM-SIV (RFC 8452), used through
+            // EncryptEcb for key derivation, the tag and the counter keystream. Data is never encrypted in ECB mode.
             aes.Padding = PaddingMode.None;
             SetAesKey(aes, key);
             return aes;
