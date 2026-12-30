@@ -62,6 +62,10 @@ The [technical guide](docs/AQS-Tech-Guide.md) has usage examples: §18 for the d
 
 AQS is the first project published under the [zpode-labs](https://github.com/zpode) GitHub organization. The canonical repository is <https://github.com/zpode/aqs>.
 
+## Try it: AQS tester
+
+[`aqs-tester/`](aqs-tester/README.md) is a Windows app that encrypts and decrypts values with the AQS record layer, issues signed tokens and compares key sources. It does **not** run the AQS handshake. It is research software like the rest of this repository, and reports against it are welcome ([SECURITY.md](SECURITY.md)). Build it from source; no signed release is published.
+
 ## Repository layout
 
 | Path | Contents |
@@ -69,6 +73,7 @@ AQS is the first project published under the [zpode-labs](https://github.com/zpo
 | `src/System.Aqs.Cipher/` | the .NET implementation |
 | `tests/System.Aqs.Cipher.Tests/` | the validation suite and benchmarks |
 | `tools/aqs_cs11_reference.py` | the independent reference and vector generator |
+| `aqs-tester/` | a Windows app for trying out and attacking the record layer, with its own tests |
 | `docs/` | specifications, technical guide, research plan, threat model, benchmarks |
 | `docs/vectors/` | test vectors |
 | `docs/analysis/` | a manifest pinning the exact bytes submitted for analysis |

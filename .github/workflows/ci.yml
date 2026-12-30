@@ -79,3 +79,27 @@ jobs:
         run: dotnet build tests/System.Aqs.Cipher.Tests -c Release --no-restore
       - name: Test
         run: dotnet run --project tests/System.Aqs.Cipher.Tests -c Release --no-build
+
+  tester:
+    name: AQS tester app (Windows)
+    runs-on: windows-latest
+    env:
+      DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73 # v6.1.0
+        with:
+          dotnet-version: "10.0.x"
+      - name: Restore (locked)
+        run: |
+          dotnet restore aqs-tester/src --locked-mode
+          dotnet restore aqs-tester/tests --locked-mode
+      - name: Build
+        run: |
+          dotnet build aqs-tester/src -c Release --no-restore
+          dotnet build aqs-tester/tests -c Release --no-restore
+      # Exits non-zero, rather than skipping, if the image lacks KMAC256, ML-KEM or ML-DSA.
+      - name: Test
+        run: dotnet run --project aqs-tester/tests -c Release --no-build

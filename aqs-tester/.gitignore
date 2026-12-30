@@ -1,0 +1,6 @@
+publish/
+# private keys and local settings: never commit these
+*.snk
+*.aqskey
+*.key
+settings.json
